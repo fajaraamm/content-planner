@@ -388,7 +388,7 @@
 
       function saveCache() {
         try {
-          localStorage.setItem(STORE_KEY, JSON.stringify({
+          sessionStorage.setItem(STORE_KEY, JSON.stringify({
             planId: app.planId,
             brandName: app.brandName,
             periode: app.periode,
@@ -400,7 +400,7 @@
 
       function loadCache() {
         try {
-          const raw = localStorage.getItem(STORE_KEY);
+          const raw = sessionStorage.getItem(STORE_KEY);
           if (!raw) return;
           const d = JSON.parse(raw);
           app.planId = d.planId || "";
